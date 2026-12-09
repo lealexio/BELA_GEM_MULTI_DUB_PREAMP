@@ -61,11 +61,12 @@ When taking the preamp to a live sound system, festival, or venue with no local 
 
 ### Step 4.1: Enable Network Configuration in `iwd`
 
-Edit `/etc/iwd/main.conf` and ensure network configuration is enabled so that `iwd` provides built-in DHCP server capabilities for the AP:
+Edit `/etc/iwd/main.conf` and ensure network configuration is enabled (and regulatory domain is set for AP mode compatibility) so that `iwd` provides built-in DHCP server capabilities for the AP:
 
 ```ini
 [General]
 EnableNetworkConfiguration=true
+Country=FR
 ```
 
 Restart `iwd` to apply:
@@ -82,11 +83,17 @@ mkdir -p /var/lib/iwd/ap/
 nano /var/lib/iwd/ap/bela-hotspot.ap
 ```
 
-Add the following configuration:
+Add the following configuration (explicit `CCMP-128` and `DisableHT=true` ensure reliable 4-way handshake compatibility with Windows 11 / Intel Wi-Fi 7 clients):
 
 ```ini
+[General]
+Channel=6
+DisableHT=true
+
 [Security]
 Passphrase=fullavibes
+PairwiseCiphers=CCMP-128
+GroupCipher=CCMP-128
 
 [IPv4]
 Address=192.168.101.1
