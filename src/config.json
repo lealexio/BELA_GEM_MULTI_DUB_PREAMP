@@ -20,7 +20,7 @@
           6,
           7
         ],
-        "stereo": true,
+        "stereo": false,
         "gain": 0
       },
       "fx1Send": {
